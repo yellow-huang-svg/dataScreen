@@ -1,17 +1,16 @@
-const path = require('path')
-const resolve = dir => {
-  return path.join(__dirname, dir)
-}
+const path = require("path");
+const resolve = (dir) => {
+  return path.join(__dirname, dir);
+};
 module.exports = {
-  publicPath: './',
+  publicPath: "/data/",
   transpileDependencies: [],
   devServer: {
     headers: {
-      'Access-Control-Allow-Origin': '*',
+      "Access-Control-Allow-Origin": "*",
     },
   },
-  chainWebpack: config => {
-    config.resolve.alias
-      .set('_c', resolve('src/components')) // key,value自行定义，比如.set('@@', resolve('src/components'))
+  chainWebpack: (config) => {
+    config.resolve.alias.set("_c", resolve("src/components")); // key,value自行定义，比如.set('@@', resolve('src/components'))
   },
-}
+};
